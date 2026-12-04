@@ -1,0 +1,134 @@
+# ==========================================
+# MagicCarpet Configuration
+# ==========================================
+
+# Movement speed while on the carpet (Minecraft default = 0.2)
+# Tip: 0.3 = Fast, 0.4 = Very Fast. Recommended max = 1.0
+walk-speed: 0.35
+
+# Forbidden worlds
+# The carpet will be automatically disabled when entering these worlds
+disabled-worlds:
+  - "world_nether"
+  - "world_the_end"
+  - "spawn_pvp"
+
+# --- COMBAT SAFETY SYSTEM ---
+# Prevents players from escaping via flight during PvP
+enable-combat-tag: true
+# Combat tag duration in seconds after being hit
+combat-duration: 10
+
+# Animation interpolation duration in ticks (20 ticks = 1 second)
+animation-ticks: 10
+
+# Default carpet settings
+default-size: 3
+default-material: "BLUE_STAINED_GLASS"
+enable-glow: true
+glow-color: "#00FFFF"
+# Note: You can now override this per style using 'glow-color: "#RRGGBB"' in gui.yml!
+
+# Gameplay options
+allow-hover: true
+allow-fall-damage-prevent: true
+
+# --- FUEL & ENERGY SYSTEM ---
+# Perfect for Survival, RPG and Faction servers to balance flight!
+energy:
+  # Enable the fuel consumption system
+  enabled: false
+  
+  # Maximum energy capacity (0.0 to X)
+  max-energy: 100.0
+  
+  # Energy drained per second (20 ticks) while MOVING
+  drain-per-second: 1.0
+  
+  # Energy drained per second (20 ticks) while STANDING STILL
+  drain-while-stationary: 0.2
+  
+  # Sounds emitted during actions
+  sound-charge: "ENTITY_FIREWORK_ROCKET_BLAST"
+  sound-depleted: "ENTITY_ITEM_BREAK"
+  
+  # List of items that can be consumed to recharge energy by RIGHT-CLICKING
+  # Format: "MATERIAL: energy_given"
+  charge-items:
+    AMETHYST_SHARD: 15.0
+    GLOWSTONE_DUST: 20.0
+    ENDER_PEARL: 50.0
+    NETHER_STAR: 100.0
+  
+  # BossBar display configuration
+  boss-bar:
+    # Placeholders: <energy> for numeric percent
+    title: "&d&l⚡ Magic Carpet Energy: &f<energy>%"
+    # Colors: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+    color: "PINK"
+    # Styles: SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+    style: "SOLID"
+
+# --- FLIGHT LIMITS & SECURITY ---
+# Fine-tune the flight restrictions to prevent exploits and skybox escapes!
+limits:
+  # Maximum Y-coordinate allowed for the carpet (Minecraft world limit)
+  max-height: 320.0
+  # Minimum Y-coordinate allowed (prevents diving into the void)
+  min-height: -64.0
+  # Safe-drop upon logout: teleport player to the ground below if they disconnect while flying
+  safe-logout-teleport: true
+  # Auto-despawn after X seconds of standing absolutely still (0 to disable)
+  idle-despawn-seconds: 300
+
+# --- HOOKS & REGION PROTECTIONS ---
+# Prevent players from flying inside specific restricted zones
+hooks:
+  worldguard:
+    # Enforce native 'fly' flag state inside WorldGuard regions (denies carpet if flag is 'deny')
+    respect-fly-flag: true
+    # Manually define regions by ID where the carpet is explicitly banned
+    blocked-regions:
+      - "spawn"
+      - "arena_pvp"
+
+# --- PERFORMANCE & LIMITS ---
+cooldowns:
+  # Temps d'attente en secondes avant de pouvoir ré-invoquer son tapis (0 pour désactiver)
+  summon-cooldown: 3
+
+# --- VISUAL TWEAKS ---
+rendering:
+  # Forcer le tapis à être à 100% de luminosité même dans le noir complet ?
+  # (Idéal pour que le tapis ne devienne pas tout noir dans les grottes)
+  force-full-brightness: true
+  
+  # Hauteur exacte du vol (distance entre les pieds du joueur et le tapis)
+  # Défaut: -0.05 (pile sous les pieds)
+  vertical-offset: -0.05
+
+# --- NEW FEATURES CONFIG ---
+# Config for Autopilot, Cabin & Acrobatics
+features:
+  autopilot:
+    # Energy drain multiplier when autopilot is active (e.g. 1.5 = 50% more drain)
+    energy-drain-multiplier: 1.5
+    # Speed of the autopilot flight (blocks per tick)
+    speed: 0.2
+  acrobatics:
+    # Energy cost to perform a boost
+    boost-energy-cost: 20.0
+    # Boost walk speed boost amount
+    boost-speed-increase: 0.3
+    # Duration of the boost in seconds
+    boost-duration-seconds: 3.0
+    # Cooldown of boost in seconds
+    boost-cooldown-seconds: 10
+    # Cooldown of barrel roll in seconds
+    roll-cooldown-seconds: 5
+  cabin:
+    # Costs for upgrades (Level 1: 1 seat, Level 2: 2 seats, etc.)
+    upgrade-costs:
+      level-2: 5000
+      level-3: 15000
+      level-4: 30000

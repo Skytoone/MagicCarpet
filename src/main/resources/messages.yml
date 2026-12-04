@@ -1,0 +1,53 @@
+# ==========================================================
+#             MagicCarpet - Messages Configuration
+# ==========================================================
+prefix: "&8[&bMagicCarpet&8] "
+no-permission: "&cYou do not have permission to do that."
+player-only: "&cThis command is for players only."
+activated: "&bSummoning magic carpet..."
+deactivated: "&cYour magic carpet has disappeared!"
+config-reloaded: "&aThe configuration has been reloaded!"
+style-updated: "&aCarpet style updated!"
+style-no-permission: "&cYou don't have permission to use this style!"
+world-disabled: "&cThe magic carpet is disabled in this world!"
+player-not-found: "&cThat player is not found or offline!"
+carpet-cleared-all: "&cAll active magic carpets have been disabled server-wide!"
+toggled-by-admin: "&6[Admin] &eYour magic carpet was toggled by an administrator."
+admin-toggled-other: "&aAction successfully performed on &2%player%&a."
+in-combat: "&cYou cannot summon your carpet while in combat!"
+hit-off-carpet: "&cYou were hit! Your carpet has disintegrated!"
+
+# --- Fuel & Energy Messages ---
+no-energy-spawn: "&cYou have no energy left to summon your carpet! Right-click with fuel to recharge."
+energy-depleted: "&cYour carpet ran out of energy and dissolved!"
+energy-full: "&aYour carpet energy is already full!"
+energy-charged: "&aRefueled! +<amount> energy."
+
+# --- Limits & Protection Messages ---
+worldguard-blocked: "&cFlight is restricted in this region!"
+idle-despawned: "&cYour magic carpet dissolved due to inactivity!"
+summon-cooldown: "&cPlease wait <seconds>s before summoning your carpet again."
+
+# --- Autopilot System ---
+autopilot-started: "&aAutopilot started! Flying towards &b%target%&a."
+autopilot-stopped: "&cAutopilot stopped."
+autopilot-no-energy: "&cAutopilot requires at least 10% energy!"
+autopilot-invalid-coords: "&cInvalid coordinates! Use: /mc autopilot <x> <y> <z>"
+autopilot-reached: "&aAutopilot reached destination!"
+
+# --- Tandem Flight ---
+invite-sent: "&aInvitation sent to &b%player%&a."
+invite-received: "&e%player% &7invites you onto their magic carpet! Type &b/mc accept %player% &7to join."
+invite-accepted: "&aYou have joined &b%player%&a's carpet!"
+passenger-joined: "&b%player% &ajoined your carpet!"
+cabin-full: "&cYour cabin is full! Upgrade it in the workshop."
+not-invited: "&cYou do not have a pending invitation from this player."
+ejected-passenger: "&cYou ejected &b%player% &cfrom your carpet."
+passenger-ejected: "&cYou were ejected from the carpet."
+passenger-left: "&7You left the carpet."
+pilot-left: "&cThe pilot dissolved the carpet. You fell safely."
+
+# --- Acrobatics ---
+roll-cooldown: "&cWait before doing another barrel roll!"
+boost-activated: "&d⚡ Boost activated! Velocity increased."
+boost-cooldown: "&cBoost is still on cooldown."

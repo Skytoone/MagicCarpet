@@ -1,0 +1,65 @@
+name: MagicCarpet
+version: '${project.version}'
+main: fr.skynex.magiccarpet.MagicCarpet
+api-version: '1.21'
+folia-supported: true
+description: 'Premium flying carpet powered by Display Entities'
+authors: [Skynex]
+softdepend: [WorldGuard, Vault, PlaceholderAPI, Lands, GriefPrevention, Towny, PlotSquared, BentoBox, SuperiorSkyblock2, Nexo, Oraxen, ItemsAdder, CombatLogX, PvPManager, DeluxeCombat]
+commands:
+  magiccarpet:
+    aliases: [mc, carpet]
+    description: 'Toggle your magic carpet'
+    permission: magiccarpet.use
+permissions:
+  magiccarpet.use:
+    description: 'Allows you to use and toggle your magic carpet'
+    default: true
+  magiccarpet.park:
+    description: 'Allows you to park and recover your exposed carpet'
+    default: true
+  magiccarpet.workshop:
+    description: 'Allows you to open the carpet workshop and forge upgrades'
+    default: true
+  magiccarpet.autopilot:
+    description: 'Allows you to engage automatic pilot flight to coordinates or players'
+    default: true
+  magiccarpet.boost:
+    description: 'Allows you to use speed boost on your carpet'
+    default: true
+  magiccarpet.roll:
+    description: 'Allows you to perform barrel rolls on your carpet'
+    default: true
+  magiccarpet.invite:
+    description: 'Allows you to invite and carry passengers on your carpet'
+    default: true
+  magiccarpet.reload:
+    description: 'Allows you to reload the MagicCarpet configurations'
+    default: op
+  magiccarpet.admin.offall:
+    description: 'Allows you to globally deactivate all magic carpets on the server'
+    default: op
+  magiccarpet.admin.others:
+    description: 'Allows you to toggle magic carpets for other players'
+    default: op
+  magiccarpet.bag:
+    description: 'Allows opening the flying carpet saddlebag'
+    default: true
+  magiccarpet.horn:
+    description: 'Allows using the carpet horn'
+    default: true
+  magiccarpet.follow:
+    description: 'Allows formation flight following another player'
+    default: true
+  magiccarpet.race:
+    description: 'Allows participating in aerial carpet races'
+    default: true
+  magiccarpet.race.admin:
+    description: 'Allows creating and managing carpet race tracks'
+    default: op
+  magiccarpet.admin.giveitem:
+    description: 'Allows giving rolled carpet items'
+    default: op
+  magiccarpet.bypass.claims:
+    description: 'Allows flying inside claimed regions'
+    default: op

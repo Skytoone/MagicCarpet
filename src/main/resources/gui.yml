@@ -1,0 +1,101 @@
+# ==========================================================
+#                MagicCarpet - GUI Configuration
+# ==========================================================
+title: "&d&lCarpet Styles"
+size: 45
+
+# Interface sounds
+sounds:
+  open: "BLOCK_CHEST_OPEN"
+  select: "ENTITY_EXPERIENCE_ORB_PICKUP"
+  deny: "ENTITY_VILLAGER_NO"
+
+# Inventory filler background
+filler-item:
+  material: "BLACK_STAINED_GLASS_PANE"
+  name: " "
+
+# List of available styles
+items:
+  "10":
+    material: "CYAN_STAINED_GLASS"
+    name: "&bCyan Glass"
+    particle: "CLOUD"
+    lore:
+      - "&7Leaves a gentle trail"
+      - "&7of clouds."
+      - ""
+      - "&a▶ Click to select"
+  "11":
+    material: "RED_STAINED_GLASS"
+    name: "&cRed Glass"
+    particle: "FLAME"
+    glow-color: "#FF0000"
+    lore:
+      - "&7The flaming carpet!"
+      - ""
+      - "&a▶ Click to select"
+  "12":
+    material: "PURPLE_STAINED_GLASS"
+    name: "&dPurple Glass"
+    particle: "ENCHANTMENT_TABLE"
+  "13":
+    material: "MAGENTA_STAINED_GLASS"
+    name: "&dMagenta Glass"
+  "14":
+    material: "LIME_STAINED_GLASS"
+    name: "&aLime Glass"
+    glow-color: "#32CD32"
+  "15":
+    material: "YELLOW_STAINED_GLASS"
+    name: "&eYellow Glass"
+  "16":
+    material: "ORANGE_STAINED_GLASS"
+    name: "&6Orange Glass"
+  "28":
+    material: "GILDED_BLACKSTONE"
+    name: "&6Gilded Blackstone"
+    particle: "SOUL_FIRE_FLAME"
+    glow-color: "#FFD700"
+    permission: "magiccarpet.style.vip"
+    lore:
+      - "&7A dark and luxurious style."
+      - ""
+      - "&c⚠ Reserved for VIPs"
+  "29":
+    material: "PURPUR_BLOCK"
+    name: "&dPurpur Block"
+  "30":
+    material: "SEA_LANTERN"
+    name: "&bSea Lantern"
+  "31":
+    material: "HONEYCOMB_BLOCK"
+    name: "&6Honeycomb Block"
+  "32":
+    material: "CRYING_OBSIDIAN"
+    name: "&5Crying Obsidian"
+    glow-color: "#A020F0"
+    permission: "magiccarpet.style.vip"
+  "33":
+    material: "MAGMA_BLOCK"
+    name: "&cMagma Block"
+    particle: "DRIP_LAVA"
+    glow-color: "#FF4500"
+    lore:
+      - "&7Hot stuff!"
+      - ""
+      - "&a▶ Click to select"
+  "34":
+    material: "RED_MUSHROOM_BLOCK"
+    name: "&cRed Mushroom Block"
+  "35":
+    material: "FEATHER"
+    name: "&b&l☁ 3D Nimbus Cloud"
+    particle: "CLOUD"
+    custom-model-data: 10001
+    lore:
+      - "&7Uses dynamic ItemDisplay!"
+      - "&7Renders a custom 3D model"
+      - "&7if mapped in resource pack."
+      - ""
+      - "&b▶ Click to select"
