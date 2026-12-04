@@ -137,6 +137,7 @@ public class RaceManager {
 
     private void finishRace(Player player, ActiveRace active, long elapsedMs) {
         stopRace(player, false);
+        Bukkit.getPluginManager().callEvent(new fr.skynex.magiccarpet.api.events.CarpetRaceFinishEvent(player, active.track.name, elapsedMs));
         double sec = elapsedMs / 1000.0;
         player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 1.2f);
         player.sendMessage(ColorUtils.parse("&a🏁 Course &e" + active.track.name + " &aterminée en &b" + String.format("%.2f", sec) + "s &a!"));

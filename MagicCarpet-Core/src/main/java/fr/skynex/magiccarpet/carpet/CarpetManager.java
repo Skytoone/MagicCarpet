@@ -176,6 +176,11 @@ public class CarpetManager {
     }
 
     public void createCarpet(Player player) {
+        fr.skynex.magiccarpet.api.events.CarpetSummonEvent summonEvent = new fr.skynex.magiccarpet.api.events.CarpetSummonEvent(player);
+        Bukkit.getPluginManager().callEvent(summonEvent);
+        if (summonEvent.isCancelled()) {
+            return;
+        }
         if (hasCarpet(player.getUniqueId())) {
             removeCarpet(player);
         }
@@ -215,6 +220,7 @@ public class CarpetManager {
     }
 
     public void removeCarpet(Player player) {
+        Bukkit.getPluginManager().callEvent(new fr.skynex.magiccarpet.api.events.CarpetDismissEvent(player));
         // Persistence: Mark as inactive
         player.getPersistentDataContainer().remove(MagicCarpet.KEY_ACTIVE);
 

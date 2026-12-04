@@ -124,6 +124,8 @@ public final class MagicCarpet extends JavaPlugin {
             log.info("PlaceholderAPI expansion (%magiccarpet_...) registered!");
         }
 
+        fr.skynex.magiccarpet.api.MagicCarpetProvider.setInstance(new fr.skynex.magiccarpet.api.impl.MagicCarpetAPIImpl(this));
+
         // Register commands
         if (getCommand("magiccarpet") != null) {
             CarpetCommand cmd = new CarpetCommand();
@@ -152,6 +154,7 @@ public final class MagicCarpet extends JavaPlugin {
         if (raceManager != null) {
             raceManager.cleanup();
         }
+        fr.skynex.magiccarpet.api.MagicCarpetProvider.setInstance(null);
         log.info("MagicCarpet has been disabled.");
     }
 
