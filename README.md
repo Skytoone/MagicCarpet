@@ -168,19 +168,52 @@ if (MagicCarpetProvider.isReady()) {
 ```
 
 #### Available `MagicCarpetAPI` Methods
-- `boolean isCarpetActive(Player player)`
-- `void toggleCarpet(Player player)`
-- `double getEnergy(Player player)` / `void setEnergy(Player player, double energy)` / `void addEnergy(Player player, double amount)`
-- `int getMotorLevel(Player player)` / `getBatteryLevel(Player player)` / `getExhaustLevel(Player player)` / `getCabinLevel(Player player)` / `getBagLevel(Player player)`
-- `boolean isAutopilotActive(Player player)` / `void startAutopilot(Player player, Location target)` / `void stopAutopilot(Player player)`
-- `ItemStack createRolledCarpet(Material styleMaterial, float speedBonus, String displayName)`
+- **Session & Energy**: `isCarpetActive`, `toggleCarpet`, `getEnergy`, `setEnergy`, `addEnergy`
+- **Upgrades**: `getMotorLevel`, `getBatteryLevel`, `getExhaustLevel`, `getCabinLevel`, `getBagLevel`
+- **Flight & Speed**: `setSpeedMultiplier`, `getSpeedMultiplier`, `setStyle`, `startAutopilot`, `stopAutopilot`, `isAutopilotActive`, `followPlayer`, `stopFollowing`
+- **Actions**: `triggerBoost`, `triggerRoll`, `triggerHorn`
+- **Races & Parking**: `isInRace`, `startRace`, `stopRace`, `getRaceLeaderboard`, `getParkedCarpetCount`, `unparkAll`
+- **Items**: `createRolledCarpet` (or `RolledCarpetBuilder.create()...build()`)
+- **Extensibility**: `registerFlightCondition(FlightCondition)`, `registerFuelProvider(CarpetFuelProvider)`, `registerModelResolver(CarpetModelResolver)`
+
+#### Extension Hooks & Builder Example
+```java
+// Restrict flight in a custom minigame arena
+api.registerFlightCondition((player, loc) -> !MyMinigame.isInArena(player));
+
+// Register a custom fuel item
+api.registerFuelProvider((player, item) -> item.getType() == Material.BLAZE_ROD ? 40.0 : 0.0);
+
+// Register a custom 3D model resolver
+api.registerModelResolver(id -> id.equals("myplugin:nimbus") ? MyModels.getNimbus() : null);
+
+// Build a custom rolled carpet item
+ItemStack customCarpet = fr.skynex.magiccarpet.api.builder.RolledCarpetBuilder.create()
+        .material(Material.AMETHYST_BLOCK)
+        .speedBonus(0.10f)
+        .name("&d&lNimbus Légendaire")
+        .addLore("&7Édition spéciale")
+        .build();
+```
 
 ### 3. Listening to API Events
 
+Available events in `fr.skynex.magiccarpet.api.events`:
+- `CarpetSummonEvent` *(Cancellable)*
+- `CarpetDismissEvent`
+- `CarpetUpgradeEvent` *(Cancellable — `getUpgradeType()`, `getOldLevel()`, `getNewLevel()`, `getCost()` / `setCost()`)*
+- `CarpetBoostEvent` *(Cancellable)*
+- `CarpetRollEvent` *(Cancellable)*
+- `CarpetEnergyChangeEvent` *(Cancellable — `getCause()`, `getOldEnergy()`, `getNewEnergy()` / `setNewEnergy()`)*
+- `CarpetStyleChangeEvent` *(Cancellable)*
+- `CarpetParkEvent` & `CarpetUnparkEvent` *(Cancellable)*
+- `CarpetPassengerEvent` *(Cancellable — `JOIN` / `EJECT`)*
+- `CarpetRaceFinishEvent`
+
 ```java
-import fr.skynex.magiccarpet.api.events.CarpetDismissEvent;
 import fr.skynex.magiccarpet.api.events.CarpetRaceFinishEvent;
 import fr.skynex.magiccarpet.api.events.CarpetSummonEvent;
+import fr.skynex.magiccarpet.api.events.CarpetUpgradeEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
@@ -194,8 +227,11 @@ public class CarpetListener implements Listener {
     }
 
     @EventHandler
-    public void onDismiss(CarpetDismissEvent event) {
-        // Triggered when a carpet is removed
+    public void onUpgrade(CarpetUpgradeEvent event) {
+        // Apply 20% VIP discount
+        if (event.getPlayer().hasPermission("vip.discount")) {
+            event.setCost(event.getCost() * 0.8);
+        }
     }
 
     @EventHandler

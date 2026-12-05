@@ -295,7 +295,7 @@ public class WorkshopGUI implements Listener {
                 return;
             }
             int cost = motorCosts[motorLvl];
-            if (tryPay(player, cost)) {
+            if (tryUpgrade(player, fr.skynex.magiccarpet.api.events.CarpetUpgradeEvent.UpgradeType.MOTOR, motorLvl, motorLvl + 1, cost)) {
                 motorLvl++;
                 player.getPersistentDataContainer().set(MagicCarpet.KEY_MOTOR_LEVEL, PersistentDataType.INTEGER, motorLvl);
                 player.sendMessage(fr.skynex.magiccarpet.util.ColorUtils.parse(prefix + "&aMoteur amélioré au niveau &b" + motorLvl + " &a!"));
@@ -316,7 +316,7 @@ public class WorkshopGUI implements Listener {
                 return;
             }
             int cost = batteryCosts[batteryLvl];
-            if (tryPay(player, cost)) {
+            if (tryUpgrade(player, fr.skynex.magiccarpet.api.events.CarpetUpgradeEvent.UpgradeType.BATTERY, batteryLvl, batteryLvl + 1, cost)) {
                 batteryLvl++;
                 player.getPersistentDataContainer().set(MagicCarpet.KEY_BATTERY_LEVEL, PersistentDataType.INTEGER, batteryLvl);
                 player.sendMessage(fr.skynex.magiccarpet.util.ColorUtils.parse(prefix + "&aBatterie améliorée au niveau &b" + batteryLvl + " &a!"));
@@ -329,7 +329,7 @@ public class WorkshopGUI implements Listener {
                 return;
             }
             int cost = exhaustCosts[exhaustLvl];
-            if (tryPay(player, cost)) {
+            if (tryUpgrade(player, fr.skynex.magiccarpet.api.events.CarpetUpgradeEvent.UpgradeType.EXHAUST, exhaustLvl, exhaustLvl + 1, cost)) {
                 exhaustLvl++;
                 player.getPersistentDataContainer().set(MagicCarpet.KEY_EXHAUST_LEVEL, PersistentDataType.INTEGER, exhaustLvl);
                 
@@ -366,7 +366,7 @@ public class WorkshopGUI implements Listener {
             int[] cabinCosts = {0, costL2, costL3, costL4};
             int cost = cabinCosts[cabinLvl];
             
-            if (tryPay(player, cost)) {
+            if (tryUpgrade(player, fr.skynex.magiccarpet.api.events.CarpetUpgradeEvent.UpgradeType.CABIN, cabinLvl, cabinLvl + 1, cost)) {
                 cabinLvl++;
                 player.getPersistentDataContainer().set(MagicCarpet.KEY_CABIN_LEVEL, PersistentDataType.INTEGER, cabinLvl);
                 player.sendMessage(fr.skynex.magiccarpet.util.ColorUtils.parse(prefix + "&aHabitacle amélioré au niveau &b" + cabinLvl + " &a!"));
@@ -378,7 +378,7 @@ public class WorkshopGUI implements Listener {
                 player.sendMessage(fr.skynex.magiccarpet.util.ColorUtils.parse(prefix + "&cCoffre volant déjà au niveau maximum !"));
                 return;
             }
-            if (tryPay(player, bagCosts[bagLvl])) {
+            if (tryUpgrade(player, fr.skynex.magiccarpet.api.events.CarpetUpgradeEvent.UpgradeType.BAG, bagLvl, bagLvl + 1, bagCosts[bagLvl])) {
                 bagLvl++;
                 player.getPersistentDataContainer().set(MagicCarpet.KEY_BAG_LEVEL, PersistentDataType.INTEGER, bagLvl);
                 player.sendMessage(fr.skynex.magiccarpet.util.ColorUtils.parse(prefix + "&aCoffre volant débloqué/amélioré (&b" + (bagLvl * 9) + " slots&a) ! Utilisez &e/mc bag"));
@@ -390,7 +390,7 @@ public class WorkshopGUI implements Listener {
                 player.sendMessage(fr.skynex.magiccarpet.util.ColorUtils.parse(prefix + "&cPhare dynamique déjà débloqué !"));
                 return;
             }
-            if (tryPay(player, lightCosts[0])) {
+            if (tryUpgrade(player, fr.skynex.magiccarpet.api.events.CarpetUpgradeEvent.UpgradeType.LIGHT, lightLvl, 1, lightCosts[0])) {
                 player.getPersistentDataContainer().set(MagicCarpet.KEY_LIGHT_LEVEL, PersistentDataType.INTEGER, 1);
                 player.sendMessage(fr.skynex.magiccarpet.util.ColorUtils.parse(prefix + "&aPhare dynamique débloqué ! Votre tapis éclaire désormais les grottes."));
                 player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.6f, 1.2f);
@@ -401,7 +401,7 @@ public class WorkshopGUI implements Listener {
                 player.sendMessage(fr.skynex.magiccarpet.util.ColorUtils.parse(prefix + "&cAimant déjà au niveau maximum !"));
                 return;
             }
-            if (tryPay(player, magnetCosts[magnetLvl])) {
+            if (tryUpgrade(player, fr.skynex.magiccarpet.api.events.CarpetUpgradeEvent.UpgradeType.MAGNET, magnetLvl, magnetLvl + 1, magnetCosts[magnetLvl])) {
                 magnetLvl++;
                 player.getPersistentDataContainer().set(MagicCarpet.KEY_MAGNET_LEVEL, PersistentDataType.INTEGER, magnetLvl);
                 player.sendMessage(fr.skynex.magiccarpet.util.ColorUtils.parse(prefix + "&aAimant amélioré au niveau &b" + magnetLvl + " &a!"));
@@ -413,7 +413,7 @@ public class WorkshopGUI implements Listener {
                 player.sendMessage(fr.skynex.magiccarpet.util.ColorUtils.parse(prefix + "&cPanneau Solaire déjà au niveau maximum !"));
                 return;
             }
-            if (tryPay(player, solarCosts[solarLvl])) {
+            if (tryUpgrade(player, fr.skynex.magiccarpet.api.events.CarpetUpgradeEvent.UpgradeType.SOLAR, solarLvl, solarLvl + 1, solarCosts[solarLvl])) {
                 solarLvl++;
                 player.getPersistentDataContainer().set(MagicCarpet.KEY_SOLAR_LEVEL, PersistentDataType.INTEGER, solarLvl);
                 player.sendMessage(fr.skynex.magiccarpet.util.ColorUtils.parse(prefix + "&aPanneau Solaire amélioré au niveau &b" + solarLvl + " &a!"));
@@ -460,6 +460,16 @@ public class WorkshopGUI implements Listener {
 
     private ItemStack createSolarItem(int lvl) {
         return createUtilityItem(Material.DAYLIGHT_DETECTOR, "&e&lPanneau Solaire", "&7Régénère l'énergie au soleil en extérieur.", lvl, 2, solarCosts, "  &7Régén: &b+" + (lvl * 0.5) + "/s");
+    }
+
+    private boolean tryUpgrade(Player player, fr.skynex.magiccarpet.api.events.CarpetUpgradeEvent.UpgradeType type, int oldLvl, int newLvl, double cost) {
+        fr.skynex.magiccarpet.api.events.CarpetUpgradeEvent upgradeEvent =
+                new fr.skynex.magiccarpet.api.events.CarpetUpgradeEvent(player, type, oldLvl, newLvl, cost);
+        Bukkit.getPluginManager().callEvent(upgradeEvent);
+        if (upgradeEvent.isCancelled()) {
+            return false;
+        }
+        return tryPay(player, upgradeEvent.getCost());
     }
 
     private boolean tryPay(Player player, double amount) {

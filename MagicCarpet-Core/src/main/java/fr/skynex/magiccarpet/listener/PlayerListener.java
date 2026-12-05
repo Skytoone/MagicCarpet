@@ -217,13 +217,25 @@ public class PlayerListener implements Listener {
         if (item == null || item.getType() == org.bukkit.Material.AIR)
             return;
 
-        if (!config.chargeItems.containsKey(item.getType()))
+        Player player = event.getPlayer();
+        double chargeAmount = config.chargeItems.getOrDefault(item.getType(), 0.0);
+        if (chargeAmount <= 0.0
+                && fr.skynex.magiccarpet.api.MagicCarpetProvider.isReady()
+                && fr.skynex.magiccarpet.api.MagicCarpetProvider.get() instanceof fr.skynex.magiccarpet.api.impl.MagicCarpetAPIImpl api) {
+            for (fr.skynex.magiccarpet.api.hook.CarpetFuelProvider provider : api.getFuelProviders()) {
+                try {
+                    double val = provider.getEnergyValue(player, item);
+                    if (val > 0.0) {
+                        chargeAmount = val;
+                        break;
+                    }
+                } catch (Throwable ignored) {}
+            }
+        }
+        if (chargeAmount <= 0.0)
             return;
 
         event.setCancelled(true);
-        Player player = event.getPlayer();
-
-        double chargeAmount = config.chargeItems.getOrDefault(item.getType(), 25.0);
         double maxEnergy = config.maxEnergy;
 
         double current = maxEnergy;

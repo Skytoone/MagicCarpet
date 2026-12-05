@@ -8,7 +8,17 @@ import java.lang.reflect.Method;
 public class CustomItemResolver {
 
     public static ItemStack resolve(String id) {
-        if (id == null || !id.contains(":")) return null;
+        if (id == null) return null;
+        if (fr.skynex.magiccarpet.api.MagicCarpetProvider.isReady()
+                && fr.skynex.magiccarpet.api.MagicCarpetProvider.get() instanceof fr.skynex.magiccarpet.api.impl.MagicCarpetAPIImpl api) {
+            for (fr.skynex.magiccarpet.api.hook.CarpetModelResolver r : api.getModelResolvers()) {
+                try {
+                    ItemStack res = r.resolveModel(id);
+                    if (res != null) return res;
+                } catch (Throwable ignored) {}
+            }
+        }
+        if (!id.contains(":")) return null;
         String[] parts = id.split(":", 2);
         String ns = parts[0].toLowerCase();
         String itemId = parts[1];

@@ -227,6 +227,15 @@ public class CarpetGUI implements Listener {
                 return;
             }
 
+            String customItemId = slotCustomItemMap.get(event.getSlot());
+            fr.skynex.magiccarpet.api.events.CarpetStyleChangeEvent styleEvent =
+                    new fr.skynex.magiccarpet.api.events.CarpetStyleChangeEvent(player, selected, customItemId);
+            Bukkit.getPluginManager().callEvent(styleEvent);
+            if (styleEvent.isCancelled()) {
+                player.closeInventory();
+                return;
+            }
+
             // Persistent save on player for reboots
             player.getPersistentDataContainer().set(MagicCarpet.KEY_MATERIAL, PersistentDataType.STRING,
                     selected.name());
@@ -259,7 +268,6 @@ public class CarpetGUI implements Listener {
             }
 
             // Persistent Custom Item ID (Nexo/Oraxen/ItemsAdder) Save
-            String customItemId = slotCustomItemMap.get(event.getSlot());
             if (customItemId != null) {
                 player.getPersistentDataContainer().set(MagicCarpet.KEY_CUSTOM_ITEM_ID, PersistentDataType.STRING, customItemId);
             } else {

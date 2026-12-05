@@ -156,7 +156,10 @@ public class CarpetSession {
 
         // --- Variable Velocity Management ---
         float speedBonus = player.getPersistentDataContainer().getOrDefault(MagicCarpet.KEY_SPEED_BONUS, PersistentDataType.FLOAT, 0.0f);
-        float customSpeed = (config != null ? config.walkSpeed : 0.35f) + (motorLvl - 1) * 0.05f + speedBonus;
+        float mult = fr.skynex.magiccarpet.api.MagicCarpetProvider.isReady()
+                ? fr.skynex.magiccarpet.api.MagicCarpetProvider.get().getSpeedMultiplier(player) : 1.0f;
+        float customSpeed = ((config != null ? config.walkSpeed : 0.35f) + (motorLvl - 1) * 0.05f + speedBonus) * mult;
+        customSpeed = Math.max(0.05f, Math.min(1.0f, customSpeed));
 
         float capturedSpeed = player.getWalkSpeed();
         if (capturedSpeed > 0.30f || Math.abs(capturedSpeed - customSpeed) < 0.001f) {
@@ -943,9 +946,17 @@ public class CarpetSession {
     public void addEnergy(double amount) {
         if (!this.energyEnabled)
             return;
-        this.currentEnergy = Math.min(this.maxEnergy, this.currentEnergy + amount);
-
+        double target = Math.max(0.0, Math.min(this.maxEnergy, this.currentEnergy + amount));
         Player p = Bukkit.getPlayer(playerUUID);
+        if (p != null) {
+            fr.skynex.magiccarpet.api.events.CarpetEnergyChangeEvent energyEvent = new fr.skynex.magiccarpet.api.events.CarpetEnergyChangeEvent(
+                    p, fr.skynex.magiccarpet.api.events.CarpetEnergyChangeEvent.Cause.CHARGE, this.currentEnergy, target);
+            Bukkit.getPluginManager().callEvent(energyEvent);
+            if (energyEvent.isCancelled()) return;
+            target = Math.max(0.0, Math.min(this.maxEnergy, energyEvent.getNewEnergy()));
+        }
+        this.currentEnergy = target;
+
         if (p != null) {
             p.getPersistentDataContainer().set(MagicCarpet.KEY_ENERGY, PersistentDataType.DOUBLE, this.currentEnergy);
 
@@ -1097,6 +1108,12 @@ public class CarpetSession {
         if (passengerUUIDs.size() >= cabinLvl - 1) {
             return false;
         }
+        fr.skynex.magiccarpet.api.events.CarpetPassengerEvent passEvent = new fr.skynex.magiccarpet.api.events.CarpetPassengerEvent(
+                pilot, passenger, fr.skynex.magiccarpet.api.events.CarpetPassengerEvent.Action.JOIN);
+        Bukkit.getPluginManager().callEvent(passEvent);
+        if (passEvent.isCancelled()) {
+            return false;
+        }
 
         // Spawn invisible ArmorStand
         Location seatLoc = carpetCenterLoc.clone().add(0, 0.1, 0);
@@ -1133,12 +1150,27 @@ public class CarpetSession {
         }
     }
 
+    public void refreshSpeed(Player player) {
+        if (player == null) return;
+        fr.skynex.magiccarpet.CarpetConfig config = MagicCarpet.getInstance().getCarpetConfig();
+        int motorLvl = player.getPersistentDataContainer().getOrDefault(MagicCarpet.KEY_MOTOR_LEVEL, PersistentDataType.INTEGER, 1);
+        float speedBonus = player.getPersistentDataContainer().getOrDefault(MagicCarpet.KEY_SPEED_BONUS, PersistentDataType.FLOAT, 0.0f);
+        float mult = fr.skynex.magiccarpet.api.MagicCarpetProvider.isReady()
+                ? fr.skynex.magiccarpet.api.MagicCarpetProvider.get().getSpeedMultiplier(player) : 1.0f;
+        float speed = ((config != null ? config.walkSpeed : 0.35f) + (motorLvl - 1) * 0.05f + speedBonus) * mult;
+        player.setWalkSpeed(Math.max(0.05f, Math.min(1.0f, speed)));
+    }
+
     // --- Acrobatics Handlers ---
     public boolean triggerBoost() {
         if (boostCooldownTicks > 0)
             return false;
         Player player = Bukkit.getPlayer(playerUUID);
         if (player == null)
+            return false;
+        fr.skynex.magiccarpet.api.events.CarpetBoostEvent boostEvent = new fr.skynex.magiccarpet.api.events.CarpetBoostEvent(player);
+        Bukkit.getPluginManager().callEvent(boostEvent);
+        if (boostEvent.isCancelled())
             return false;
 
         fr.skynex.magiccarpet.CarpetConfig config = MagicCarpet.getInstance().getCarpetConfig();
@@ -1172,6 +1204,10 @@ public class CarpetSession {
             return false;
         Player player = Bukkit.getPlayer(playerUUID);
         if (player == null)
+            return false;
+        fr.skynex.magiccarpet.api.events.CarpetRollEvent rollEvent = new fr.skynex.magiccarpet.api.events.CarpetRollEvent(player);
+        Bukkit.getPluginManager().callEvent(rollEvent);
+        if (rollEvent.isCancelled())
             return false;
 
         fr.skynex.magiccarpet.CarpetConfig config = MagicCarpet.getInstance().getCarpetConfig();

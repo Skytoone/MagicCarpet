@@ -13,6 +13,14 @@ public class ClaimManager {
 
     public static boolean isFlightAllowed(Player player, Location loc) {
         if (player == null || loc == null || loc.getWorld() == null) return true;
+        if (fr.skynex.magiccarpet.api.MagicCarpetProvider.isReady()
+                && fr.skynex.magiccarpet.api.MagicCarpetProvider.get() instanceof fr.skynex.magiccarpet.api.impl.MagicCarpetAPIImpl api) {
+            for (fr.skynex.magiccarpet.api.hook.FlightCondition cond : api.getFlightConditions()) {
+                try {
+                    if (!cond.canFly(player, loc)) return false;
+                } catch (Throwable ignored) {}
+            }
+        }
         if (player.hasPermission("magiccarpet.bypass.claims")) return true;
 
         if (MagicCarpet.getInstance().isWorldGuardEnabled()) {

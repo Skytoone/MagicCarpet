@@ -218,6 +218,11 @@ public class ParkedCarpetManager {
 
         // Capture exactly where the player stands
         Location loc = player.getLocation();
+        fr.skynex.magiccarpet.api.events.CarpetParkEvent parkEvent = new fr.skynex.magiccarpet.api.events.CarpetParkEvent(player, loc);
+        Bukkit.getPluginManager().callEvent(parkEvent);
+        if (parkEvent.isCancelled()) {
+            return false;
+        }
         
         // Remove flying carpet
         plugin.getCarpetManager().removeCarpet(player);
@@ -236,6 +241,11 @@ public class ParkedCarpetManager {
         if (!pc.getOwnerUuid().equals(player.getUniqueId()) && !player.hasPermission("magiccarpet.admin")) {
             return false;
         }
+        fr.skynex.magiccarpet.api.events.CarpetUnparkEvent unparkEvent = new fr.skynex.magiccarpet.api.events.CarpetUnparkEvent(player, pc.getLocation());
+        Bukkit.getPluginManager().callEvent(unparkEvent);
+        if (unparkEvent.isCancelled()) {
+            return false;
+        }
 
         pc.despawn();
         parkedCarpets.remove(pc.getId());
@@ -244,6 +254,31 @@ public class ParkedCarpetManager {
         // Turn back into flying carpet instantly
         plugin.getCarpetManager().createCarpet(player);
         return true;
+    }
+
+    public int getParkedCarpetCount(UUID owner) {
+        if (owner == null) return 0;
+        int count = 0;
+        for (ParkedCarpet pc : parkedCarpets.values()) {
+            if (owner.equals(pc.getOwnerUuid())) count++;
+        }
+        return count;
+    }
+
+    public int unparkAll(UUID owner) {
+        if (owner == null) return 0;
+        int count = 0;
+        java.util.Iterator<Map.Entry<UUID, ParkedCarpet>> it = parkedCarpets.entrySet().iterator();
+        while (it.hasNext()) {
+            ParkedCarpet pc = it.next().getValue();
+            if (owner.equals(pc.getOwnerUuid())) {
+                pc.despawn();
+                it.remove();
+                count++;
+            }
+        }
+        if (count > 0) saveParkedCarpets();
+        return count;
     }
 
     public void cleanup() {

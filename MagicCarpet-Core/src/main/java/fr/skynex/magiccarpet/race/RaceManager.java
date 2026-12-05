@@ -89,6 +89,16 @@ public class RaceManager {
         return tracks.keySet();
     }
 
+    public boolean isInRace(Player player) {
+        return player != null && activeRaces.containsKey(player.getUniqueId());
+    }
+
+    public Map<String, Long> getRaceLeaderboard(String name) {
+        if (name == null) return Collections.emptyMap();
+        RaceTrack t = tracks.get(name.toLowerCase());
+        return t != null ? Collections.unmodifiableMap(t.bestTimes) : Collections.emptyMap();
+    }
+
     public boolean startRace(Player player, String name) {
         RaceTrack track = tracks.get(name.toLowerCase());
         if (track == null || track.rings.isEmpty()) return false;
