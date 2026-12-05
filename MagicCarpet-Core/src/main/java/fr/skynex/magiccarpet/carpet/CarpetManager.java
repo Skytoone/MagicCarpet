@@ -61,6 +61,10 @@ public class CarpetManager {
         return sessions.get(uuid);
     }
 
+    public java.util.Set<UUID> getActivePilots() {
+        return java.util.Collections.unmodifiableSet(new java.util.HashSet<>(sessions.keySet()));
+    }
+
     public Map<UUID, Material> getPreferredMaterials() {
         return preferredMaterials;
     }

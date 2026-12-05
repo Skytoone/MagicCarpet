@@ -102,6 +102,10 @@ public class RaceManager {
     public boolean startRace(Player player, String name) {
         RaceTrack track = tracks.get(name.toLowerCase());
         if (track == null || track.rings.isEmpty()) return false;
+        fr.skynex.magiccarpet.api.events.CarpetRaceStartEvent startEvent =
+                new fr.skynex.magiccarpet.api.events.CarpetRaceStartEvent(player, track.name);
+        Bukkit.getPluginManager().callEvent(startEvent);
+        if (startEvent.isCancelled()) return false;
         stopRace(player, false);
 
         if (plugin.getCarpetManager().getSession(player.getUniqueId()) == null) {

@@ -981,7 +981,18 @@ public class CarpetSession {
         return autopilotActive;
     }
 
+    public Location getCarpetLocation() {
+        return carpetCenterLoc != null ? carpetCenterLoc.clone() : null;
+    }
+
     public void startAutopilot(Location target) {
+        Player p = Bukkit.getPlayer(playerUUID);
+        if (p != null) {
+            fr.skynex.magiccarpet.api.events.CarpetAutopilotEvent apEvent =
+                    new fr.skynex.magiccarpet.api.events.CarpetAutopilotEvent(p, target);
+            Bukkit.getPluginManager().callEvent(apEvent);
+            if (apEvent.isCancelled()) return;
+        }
         this.autopilotTarget = target;
         this.autopilotActive = true;
     }
@@ -1007,6 +1018,9 @@ public class CarpetSession {
     public void triggerHorn() {
         Player p = Bukkit.getPlayer(playerUUID);
         if (p == null || carpetCenterLoc == null) return;
+        fr.skynex.magiccarpet.api.events.CarpetHornEvent hornEvent = new fr.skynex.magiccarpet.api.events.CarpetHornEvent(p);
+        Bukkit.getPluginManager().callEvent(hornEvent);
+        if (hornEvent.isCancelled()) return;
         carpetCenterLoc.getWorld().playSound(carpetCenterLoc, Sound.ITEM_GOAT_HORN_SOUND_0, 1.0f, 1.1f);
         for (int i = 0; i < 16; i++) {
             double angle = (2 * Math.PI * i) / 16.0;

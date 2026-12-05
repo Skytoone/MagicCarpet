@@ -10,7 +10,9 @@ import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 public interface MagicCarpetAPI {
@@ -45,9 +47,15 @@ public interface MagicCarpetAPI {
 
     void registerFlightCondition(FlightCondition condition);
 
+    void unregisterFlightCondition(FlightCondition condition);
+
     void registerFuelProvider(CarpetFuelProvider provider);
 
+    void unregisterFuelProvider(CarpetFuelProvider provider);
+
     void registerModelResolver(CarpetModelResolver resolver);
+
+    void unregisterModelResolver(CarpetModelResolver resolver);
 
     void setSpeedMultiplier(Player player, float multiplier);
 
@@ -76,4 +84,14 @@ public interface MagicCarpetAPI {
     int getParkedCarpetCount(UUID owner);
 
     int unparkAll(UUID owner);
+
+    Set<UUID> getActivePilots();
+
+    Location getCarpetLocation(Player player);
+
+    List<UUID> getPassengers(Player player);
+
+    Set<String> getRaceTracks();
+
+    void openBag(Player player);
 }

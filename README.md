@@ -168,13 +168,13 @@ if (MagicCarpetProvider.isReady()) {
 ```
 
 #### Available `MagicCarpetAPI` Methods
-- **Session & Energy**: `isCarpetActive`, `toggleCarpet`, `getEnergy`, `setEnergy`, `addEnergy`
+- **Session & Energy**: `isCarpetActive`, `toggleCarpet`, `getEnergy`, `setEnergy`, `addEnergy`, `getActivePilots`, `getCarpetLocation`, `getPassengers`, `openBag`
 - **Upgrades**: `getMotorLevel`, `getBatteryLevel`, `getExhaustLevel`, `getCabinLevel`, `getBagLevel`
 - **Flight & Speed**: `setSpeedMultiplier`, `getSpeedMultiplier`, `setStyle`, `startAutopilot`, `stopAutopilot`, `isAutopilotActive`, `followPlayer`, `stopFollowing`
 - **Actions**: `triggerBoost`, `triggerRoll`, `triggerHorn`
-- **Races & Parking**: `isInRace`, `startRace`, `stopRace`, `getRaceLeaderboard`, `getParkedCarpetCount`, `unparkAll`
+- **Races & Parking**: `isInRace`, `startRace`, `stopRace`, `getRaceLeaderboard`, `getRaceTracks`, `getParkedCarpetCount`, `unparkAll`
 - **Items**: `createRolledCarpet` (or `RolledCarpetBuilder.create()...build()`)
-- **Extensibility**: `registerFlightCondition(FlightCondition)`, `registerFuelProvider(CarpetFuelProvider)`, `registerModelResolver(CarpetModelResolver)`
+- **Extensibility**: `registerFlightCondition` / `unregisterFlightCondition`, `registerFuelProvider` / `unregisterFuelProvider`, `registerModelResolver` / `unregisterModelResolver`
 
 #### Extension Hooks & Builder Example
 ```java
@@ -208,6 +208,9 @@ Available events in `fr.skynex.magiccarpet.api.events`:
 - `CarpetStyleChangeEvent` *(Cancellable)*
 - `CarpetParkEvent` & `CarpetUnparkEvent` *(Cancellable)*
 - `CarpetPassengerEvent` *(Cancellable — `JOIN` / `EJECT`)*
+- `CarpetAutopilotEvent` *(Cancellable)*
+- `CarpetHornEvent` *(Cancellable)*
+- `CarpetRaceStartEvent` *(Cancellable)*
 - `CarpetRaceFinishEvent`
 
 ```java

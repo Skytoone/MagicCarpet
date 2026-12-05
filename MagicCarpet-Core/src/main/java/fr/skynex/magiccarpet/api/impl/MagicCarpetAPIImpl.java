@@ -14,8 +14,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -138,13 +140,28 @@ public class MagicCarpetAPIImpl implements MagicCarpetAPI {
     }
 
     @Override
+    public void unregisterFlightCondition(FlightCondition condition) {
+        if (condition != null) flightConditions.remove(condition);
+    }
+
+    @Override
     public void registerFuelProvider(CarpetFuelProvider provider) {
         if (provider != null) fuelProviders.add(provider);
     }
 
     @Override
+    public void unregisterFuelProvider(CarpetFuelProvider provider) {
+        if (provider != null) fuelProviders.remove(provider);
+    }
+
+    @Override
     public void registerModelResolver(CarpetModelResolver resolver) {
         if (resolver != null) modelResolvers.add(resolver);
+    }
+
+    @Override
+    public void unregisterModelResolver(CarpetModelResolver resolver) {
+        if (resolver != null) modelResolvers.remove(resolver);
     }
 
     @Override
@@ -254,5 +271,34 @@ public class MagicCarpetAPIImpl implements MagicCarpetAPI {
     @Override
     public int unparkAll(UUID owner) {
         return plugin.getParkedCarpetManager().unparkAll(owner);
+    }
+
+    @Override
+    public Set<UUID> getActivePilots() {
+        return plugin.getCarpetManager().getActivePilots();
+    }
+
+    @Override
+    public Location getCarpetLocation(Player player) {
+        if (player == null) return null;
+        CarpetSession s = plugin.getCarpetManager().getSession(player.getUniqueId());
+        return s != null ? s.getCarpetLocation() : null;
+    }
+
+    @Override
+    public List<UUID> getPassengers(Player player) {
+        if (player == null) return Collections.emptyList();
+        CarpetSession s = plugin.getCarpetManager().getSession(player.getUniqueId());
+        return s != null ? Collections.unmodifiableList(s.getPassengerUUIDs()) : Collections.emptyList();
+    }
+
+    @Override
+    public Set<String> getRaceTracks() {
+        return Collections.unmodifiableSet(plugin.getRaceManager().getTrackNames());
+    }
+
+    @Override
+    public void openBag(Player player) {
+        if (player != null) plugin.getCarpetBagGUI().open(player);
     }
 }
