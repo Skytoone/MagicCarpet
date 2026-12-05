@@ -665,7 +665,14 @@ public class CarpetSession {
             int batteryLvl = player.getPersistentDataContainer().getOrDefault(MagicCarpet.KEY_BATTERY_LEVEL,
                     PersistentDataType.INTEGER, 1);
             drain = drain * (1.0 - (batteryLvl - 1) * 0.15);
-            this.currentEnergy = Math.max(0.0, this.currentEnergy - drain);
+            double nextEnergy = Math.max(0.0, this.currentEnergy - drain);
+            fr.skynex.magiccarpet.api.events.CarpetEnergyChangeEvent drainEvent =
+                    new fr.skynex.magiccarpet.api.events.CarpetEnergyChangeEvent(
+                            player, fr.skynex.magiccarpet.api.events.CarpetEnergyChangeEvent.Cause.DRAIN, this.currentEnergy, nextEnergy);
+            Bukkit.getPluginManager().callEvent(drainEvent);
+            if (!drainEvent.isCancelled()) {
+                this.currentEnergy = Math.max(0.0, Math.min(this.maxEnergy, drainEvent.getNewEnergy()));
+            }
 
             if (this.currentEnergy <= 0.0) {
                 this.active = false;
@@ -1147,10 +1154,15 @@ public class CarpetSession {
     public void removePassenger(UUID uuid) {
         int idx = passengerUUIDs.indexOf(uuid);
         if (idx != -1) {
+            Player pilot = Bukkit.getPlayer(playerUUID);
+            Player p = Bukkit.getPlayer(uuid);
+            if (pilot != null && p != null) {
+                Bukkit.getPluginManager().callEvent(new fr.skynex.magiccarpet.api.events.CarpetPassengerEvent(
+                        pilot, p, fr.skynex.magiccarpet.api.events.CarpetPassengerEvent.Action.EJECT));
+            }
             passengerUUIDs.remove(idx);
             org.bukkit.entity.ArmorStand seat = (idx < passengerSeats.size()) ? passengerSeats.remove(idx) : null;
             if (seat != null) {
-                Player p = Bukkit.getPlayer(uuid);
                 if (p != null) {
                     seat.removePassenger(p);
                     if (MagicCarpet.getInstance().getPlayerListener() != null) {
